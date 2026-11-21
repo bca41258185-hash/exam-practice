@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>三科共用作答入口</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#145c4e}body{display:flex;flex-direction:column}.subjects{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));color:white}.subjects strong{white-space:nowrap}.subjects nav{display:flex;gap:6px;flex:1}.subjects a{display:flex;align-items:center;justify-content:center;min-height:44px;flex:1;border:1px solid #a4d5c7;border-radius:8px;color:white;text-decoration:none;font-weight:700;font-size:16px}.subjects a[aria-current=page]{background:white;color:#145c4e}iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#f6f5f1}@media(max-width:480px){.subjects{gap:6px}.subjects strong{font-size:14px}.subjects a{font-size:16px}}
+</style></head><body><div class="subjects"><strong>選擇科目</strong><nav aria-label="選擇科目"><a href="?s=env" data-subject="env">環控</a><a href="?s=struct" data-subject="struct">結構</a><a href="?s=law" data-subject="law">法規</a></nav></div><iframe id="practice" title="題庫作答"></iframe>
+<script>
+(() => {
+  const subjects = ['env', 'struct', 'law'];
+  const params = new URLSearchParams(location.search);
+  let remembered = ''; try { remembered = localStorage.getItem('exam.bank.subject') || ''; } catch (_) {}
+  const subject = subjects.includes(params.get('s')) ? params.get('s') : subjects.includes(remembered) ? remembered : 'env';
+  try { localStorage.setItem('exam.bank.subject', subject); } catch (_) {}
+  document.querySelectorAll('[data-subject]').forEach(link => {
+    const target = new URL(location.href); target.searchParams.set('s', link.dataset.subject);
+    link.href = target.href;
+    if (link.dataset.subject === subject) link.setAttribute('aria-current', 'page');
+  });
+  document.getElementById('practice').src = 'practice-' + subject + '.html' + location.search + location.hash;
+})();
+</script></body></html>
