@@ -1,0 +1,9 @@
+.explanation{max-width:72ch;font-size:16px;line-height:1.7;overflow-wrap:anywhere;min-width:0}
+.explanation p{margin:0 0 .7em}
+.explanation p:last-child{margin-bottom:0}
+.explanation .note-list-item{padding-left:1.8em;text-indent:-1.8em}
+.explanation .note-callout{border-left:3px solid var(--accent);padding:.15em 0 .15em .8em;color:var(--muted)}
+.explanation .note-callout strong{color:var(--accent)}
+.explanation .note-answer,.explanation .note-editorial{color:var(--muted);font-size:.88em}
+.explanation .note-source{color:var(--muted);font-size:.9em}
+@media(max-width:600px){.explanation{font-size:15px}}

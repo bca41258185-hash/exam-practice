@@ -166,7 +166,7 @@ function render() {
       ${pick != null ? `<p class="verdict ${ok ? "ok" : "bad"}">${ok ? "答對了" : "答錯了，你選的是 (" + pick + ")"}</p>` : `<p class="verdict bad">本題未作答</p>`}
       <p class="ans">正確答案：<b>${esc(q.ans)}</b></p>
       ${q.corrected ? `<p class="corr">本題考選部有更正答案，上列選項皆給分。</p>` : ""}
-      <p class="note">${esc(q.note)}</p>
+      <div class="explanation">${renderNote(q.note)}${q.art ? `<p class="note-source"><strong>出處條文：</strong>${esc(q.art)}</p>` : ""}</div>
     </div>` : ""}
   </article>
   <div class="nav">
